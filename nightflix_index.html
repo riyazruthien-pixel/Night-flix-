@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightflix | Cinema Edition</title>
+<style>
+:root{color-scheme:dark;--red:#e50914;--bg:#09090c;--muted:#b5b5c1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px max(5%,20px);border-bottom:1px solid #292931}
+.logo{font-size:29px;font-weight:900;letter-spacing:1px;color:var(--red)}
+main{max-width:1080px;margin:auto;padding:50px 22px}
+.hero{padding:70px 0;background:radial-gradient(ellipse at top right,#52131d,transparent 60%)}
+h1{font-size:clamp(36px,6vw,68px);margin:0 0 15px}h2{font-size:29px}
+p{color:var(--muted);line-height:1.65}.pill{display:inline-block;background:#3c1720;color:#ffd8dc;padding:8px 12px;border-radius:50px;font-size:13px}
+button,.btn{background:var(--red);border:0;color:white;border-radius:8px;padding:14px 22px;font-size:16px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}
+.secondary{background:#292933}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:#17171e;border:1px solid #32323c;border-radius:16px;padding:25px}
+.price{font-size:45px;font-weight:900;margin:12px 0}.price small{font-size:16px;color:var(--muted)}
+video{width:100%;max-height:500px;border-radius:12px;background:black}
+.notice{font-size:14px;color:#f4c5ca}.hidden{display:none!important}
+#ageGate{position:fixed;inset:0;background:#08080bef;display:grid;place-items:center;z-index:10;padding:20px}
+.modal{max-width:440px;text-align:center;background:#1b1b24;padding:35px;border-radius:18px;border:1px solid #444}
+footer{text-align:center;padding:30px;color:#aaa;border-top:1px solid #292931}
+</style>
+</head>
+<body>
+<div id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+<div class="modal"><div class="logo">NIGHTFLIX</div><h2 id="ageTitle">Age confirmation</h2><p>இந்தத் தளத்தைப் பார்க்க உங்களுக்கு 18 வயது நிறைவடைந்திருக்க வேண்டும்.</p><div class="actions" style="justify-content:center"><button id="confirmAge">I am 18 or older</button><button class="secondary" id="leaveSite">Exit</button></div></div></div>
+<header><div class="logo">NIGHTFLIX</div><a class="btn secondary" href="#membership">Membership</a></header>
+<main>
+<section class="hero"><span class="pill">CINEMA EDITION · DEMO</span><h1>Entertainment starts here.</h1><p>Nightflix-ல் திரைப்பட அனுபவத்தை ஆராயுங்கள். இப்போதைக்கு இது ஒரு டெமோ தளம்; சந்தா கட்டணம் வசூலிக்கப்படவில்லை.</p><div class="actions"><a class="btn" href="#preview">Watch free preview</a><a class="btn secondary" href="#membership">View membership</a></div></section>
+<section id="preview"><h2>Free Preview</h2><p>அனுமதி பெற்ற சொந்த வீடியோவை இங்கே காட்டலாம்.</p><video controls preload="metadata" playsinline><source src="Netflix%20test.mp4" type="video/mp4">Your browser does not support video playback.</video><p class="notice">வீடியோ வரவில்லை என்றால் GitHub-ல் உள்ள MP4 file பெயருக்கு ஏற்ப மேலுள்ள video src-ஐ மாற்றவும்.</p></section>
+<section id="membership" style="margin-top:65px"><h2>Membership</h2><div class="grid"><div class="card"><span class="pill">COMING SOON</span><div class="price">₹199 <small>/ 30 days</small></div><p>30 நாட்கள் அணுகல் திட்டம். Payment verification மற்றும் பாதுகாப்பான subscriber login தயாரான பிறகே செயல்படும்.</p><button disabled style="opacity:.55;cursor:not-allowed">Payments not enabled yet</button><p class="notice">இங்கே பணம் செலுத்த வேண்டாம். Razorpay இணைப்பு இன்னும் செயல்படுத்தப்படவில்லை.</p></div><div class="card"><h2>What's next?</h2><p>Razorpay merchant approval, server-side payment verification, login மற்றும் paid-video access control சேர்க்கப்பட வேண்டும். GitHub Pages மட்டும் கொண்டு பாதுகாப்பான கட்டண அணுகலை உருவாக்க முடியாது.</p></div></div></section>
+</main><footer>© <span id="year"></span> Nightflix · Demo preview · Publish only videos you own or are licensed to distribute.</footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const gate=document.getElementById('ageGate');
+if(sessionStorage.getItem('nightflixAgeConfirmed')==='yes')gate.classList.add('hidden');
+document.getElementById('confirmAge').addEventListener('click',()=>{sessionStorage.setItem('nightflixAgeConfirmed','yes');gate.classList.add('hidden')});
+document.getElementById('leaveSite').addEventListener('click',()=>{window.location.href='https://www.google.com/'});
+</script>
+</body></html>
